@@ -1,12 +1,18 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { PokemonRepository } from './core/domain/repositories/pokemon.repository';
+import { PokemonRepositoryImpl } from './infrastructure/api/pokemon-repository.impl';
+import { FusionRepository } from './core/domain/repositories/fusion.repository';
+import { FusionRepositoryImpl } from './infrastructure/storage/fusion-repository.impl';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration(withEventReplay())
+    provideZonelessChangeDetection(),
+    provideRouter(routes),
+    provideHttpClient(withFetch()),
+    { provide: PokemonRepository, useClass: PokemonRepositoryImpl },
+    { provide: FusionRepository, useClass: FusionRepositoryImpl },
   ]
 };
