@@ -1,59 +1,222 @@
-# Pokefusion
+# 🔥 Pokémon Fusion Lab
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+A modern Angular application that fuses 3 random Pokémon to create unique hybrid creatures!
 
-## Development server
+## ✨ Features
 
-To start a local development server, run:
+- **Random Fusion**: Combines 3 random Pokémon from PokeAPI
+- **Smart Naming**: AI-powered fusion name generation using syllable blending
+- **Stats Averaging**: Calculates balanced stats from source Pokémon
+- **Type Fusion**: Intelligently merges types (max 2)
+- **Re-Fusion**: Generate new fusions with one click
+- **Favorites**: Save your best creations to localStorage
+- **Clean Architecture**: Domain-driven design with clear separation of concerns
 
-```bash
-ng serve
+## 🏗️ Architecture
+
+```
+src/app/
+├── core/
+│   ├── domain/
+│   │   ├── entities/          # Business entities (Pokemon, FusedPokemon)
+│   │   └── repositories/      # Repository interfaces
+│   └── application/
+│       ├── services/          # Business logic (FusionService)
+│       └── use-cases/         # Application use cases
+├── infrastructure/
+│   ├── api/                   # PokeAPI integration
+│   └── storage/               # localStorage implementation
+└── presentation/
+    ├── components/            # UI components
+    └── pages/                 # Page components
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Clean Architecture Principles
 
-## Code scaffolding
+- **Domain Layer**: Pure business logic, no framework dependencies
+- **Application Layer**: Use cases orchestrate domain logic
+- **Infrastructure Layer**: External services (API, storage)
+- **Presentation Layer**: Angular components, UI logic
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Getting Started
 
 ```bash
-ng generate --help
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Build for production
+npm run build
 ```
 
-## Building
+Visit `http://localhost:4200`
 
-To build the project run:
+## 🎮 How It Works
 
-```bash
-ng build
-```
+1. Click "Start Fusion" to fetch 3 random Pokémon
+2. The app generates a unique fusion with:
+   - Blended name from all 3 Pokémon
+   - Merged types (up to 2 unique types)
+   - Averaged stats
+   - 2 signature moves
+3. Click "Re-Fuse" for a new combination
+4. Save favorites to localStorage
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🤖 AI-Assisted Development
 
-## Running unit tests
+This project leveraged AI assistance for:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- **Naming Algorithm**: Syllable-based fusion name generation
+- **Architecture Design**: Clean architecture structure and patterns
+- **Service Scaffolding**: Repository pattern implementation
+- **Type Safety**: TypeScript interfaces and strict typing
 
-```bash
-ng test
-```
+## 🛠️ Tech Stack
 
-## Running end-to-end tests
+- Angular 21 (standalone components)
+- TypeScript (strict mode)
+- RxJS for reactive programming
+- PokeAPI for Pokémon data
+- localStorage for persistence
+- SCSS for styling
 
-For end-to-end (e2e) testing, run:
+## 📦 Project Structure
 
-```bash
-ng e2e
-```
+- **Entities**: Immutable data models
+- **Repositories**: Abstract data access
+- **Use Cases**: Single-responsibility application logic
+- **Services**: Reusable business logic
+- **Components**: Presentational UI elements
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 🎨 Code Quality
 
-## Additional Resources
+- Clean Code principles
+- SOLID principles
+- Dependency Injection
+- Repository pattern
+- Use Case pattern
+- Reactive programming with RxJS
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📝 License
+
+MIT
+
+
+## 🤖 Use of AI
+
+AI tools were used as a development assistant, not as a full solution generator.
+
+Key uses:
+
+• Architecture ideation
+
+AI helped explore possible Angular architectures (feature-based vs layered).
+
+• Service scaffolding
+
+Initial versions of services and models were generated and then manually refined.
+
+• Naming algorithm
+
+AI helped design the syllable-blending logic used to generate fusion names.
+
+• Code review assistance
+
+AI suggestions were used to improve TypeScript typing and reduce duplication.
+
+
+## ⚙️ Technical Decisions
+
+1️⃣ Standalone Angular components
+
+Improves modularity and removes unnecessary Angular modules.
+
+2️⃣ Layered architecture
+
+Separates domain logic from UI and infrastructure.
+
+3️⃣ Repository pattern
+
+Abstracts external data sources (PokeAPI, storage).
+
+4️⃣ TypeScript strict mode
+
+Ensures type safety and reduces runtime errors.
+
+5️⃣ Reactive data flow with RxJS
+
+Handles API calls and async data efficiently.
+
+
+
+## 📈 Scalability & Maintainability
+
+The architecture supports growth by:
+
+Isolating domain logic from frameworks
+
+Allowing easy migration from localStorage to Firestore
+
+Supporting additional features like:
+
+user authentication
+
+fusion history
+
+multiplayer fusion comparison
+
+Components remain reusable and testable.
+
+
+## 🔐 Security & Validation
+
+Security considerations:
+
+No API keys stored in the repository
+
+PokeAPI is public
+
+Input validation for Pokémon names
+
+Sanitized data from external API
+
+Favorites stored locally (no sensitive data)
+
+If Firestore were added:
+
+Security rules would restrict write operations to authenticated users.
+
+
+## 🔮 Next Steps
+
+Future enhancements:
+
+Firestore persistence
+
+Fusion history
+
+Pokémon comparison tool
+
+Visual sprite fusion
+
+Advanced naming algorithm
+
+Pokémon search
+
+
+
+## 🧪 Evaluation Criteria
+
+This project focuses on:
+
+Clean Angular architecture
+
+Maintainable TypeScript code
+
+Clear UI states
+
+Accessibility basics
+
+Proper documentation
